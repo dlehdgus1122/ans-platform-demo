@@ -1,0 +1,101 @@
+{
+  "pathways": {
+    "tss482": {
+      "code": "482 → 186",
+      "name": "Employer Sponsored (Skills in Demand → ENS)",
+      "summary": "Work for a sponsoring employer on the 482 visa, with a pathway to permanent residency via 186 ENS after 2 years.",
+      "timeline": "Approx. 2–6 months once a sponsor is found",
+      "requirements": ["Occupation on the skilled list", "Relevant work experience (usually 1+ years)", "Functional to competent English", "A sponsoring employer"],
+      "base": 10
+    },
+    "skilled189": {
+      "code": "189 / 190",
+      "name": "Skilled Migration (Points-Tested PR)",
+      "summary": "Permanent residency from day one via the points-tested skilled independent (189) or state-nominated (190) visas.",
+      "timeline": "Approx. 6–12+ months including skills assessment",
+      "requirements": ["Age under 45", "Skills assessment in a listed occupation", "Competent+ English (higher scores help)", "Enough points (65+, realistically 80+)"],
+      "base": 0
+    },
+    "regional491": {
+      "code": "491",
+      "name": "Skilled Work Regional",
+      "summary": "A 5-year regional visa with state/family nomination and a pathway to PR (191) after 3 years living and working regionally.",
+      "timeline": "Approx. 6–12 months",
+      "requirements": ["Age under 45", "Skills assessment", "Competent English", "Willingness to live in a regional area"],
+      "base": 5
+    },
+    "whv417": {
+      "code": "417 / 462",
+      "name": "Working Holiday",
+      "summary": "Live and work in Australia for up to 1–3 years while you build local experience and explore longer-term options.",
+      "timeline": "Approx. 2–8 weeks",
+      "requirements": ["Age 18–30 (35 for some passports)", "Eligible passport country", "Basic funds requirement"],
+      "base": 0
+    },
+    "student500": {
+      "code": "500",
+      "name": "Student Visa",
+      "summary": "Study a course that leads to a skilled occupation, with post-study work rights via the 485 visa afterwards.",
+      "timeline": "Approx. 1–3 months after enrolment",
+      "requirements": ["Enrolment in a registered (CRICOS) course", "Financial capacity", "English requirement varies by course"],
+      "base": 0
+    },
+    "training407": {
+      "code": "407",
+      "name": "Training Visa",
+      "summary": "Occupational training with an approved sponsor to improve your skills — a stepping stone to work visas.",
+      "timeline": "Approx. 2–4 months",
+      "requirements": ["Approved training sponsor", "Relevant background in the field", "Functional English"],
+      "base": 0
+    }
+  },
+  "weights": {
+    "purpose": {
+      "work": { "tss482": 30, "skilled189": 10, "regional491": 15, "whv417": 5, "training407": 10 },
+      "study": { "student500": 45, "training407": 15, "whv417": 5 },
+      "migrate": { "skilled189": 30, "regional491": 25, "tss482": 15 },
+      "whv": { "whv417": 50, "tss482": 5, "student500": 5 }
+    },
+    "age": {
+      "18-24": { "whv417": 25, "student500": 15, "skilled189": 10, "regional491": 10, "training407": 10 },
+      "25-32": { "whv417": 20, "skilled189": 15, "regional491": 15, "tss482": 10, "student500": 10, "training407": 5 },
+      "33-44": { "tss482": 15, "skilled189": 5, "regional491": 10, "whv417": -100, "student500": 5 },
+      "45+": { "tss482": 10, "skilled189": -100, "regional491": -100, "whv417": -100, "student500": 5 }
+    },
+    "education": {
+      "highschool": { "whv417": 10, "student500": 10, "training407": 5 },
+      "diploma": { "tss482": 10, "regional491": 10, "student500": 5, "training407": 10, "skilled189": 5 },
+      "bachelor": { "tss482": 15, "skilled189": 15, "regional491": 15, "student500": 5, "training407": 5 },
+      "masters": { "skilled189": 20, "tss482": 15, "regional491": 15 }
+    },
+    "occupation": {
+      "it": { "tss482": 15, "skilled189": 15, "regional491": 10 },
+      "nursing": { "tss482": 20, "skilled189": 15, "regional491": 15 },
+      "trades": { "tss482": 20, "regional491": 15, "skilled189": 10, "training407": 5 },
+      "engineering": { "tss482": 15, "skilled189": 15, "regional491": 10 },
+      "hospitality": { "tss482": 15, "regional491": 10, "whv417": 10, "training407": 10, "skilled189": 5 },
+      "finance": { "tss482": 10, "skilled189": 10, "regional491": 5 },
+      "other": { "student500": 10, "whv417": 10, "training407": 5, "tss482": 5 }
+    },
+    "experience": {
+      "none": { "student500": 15, "whv417": 15, "training407": 10 },
+      "1-2": { "tss482": 10, "whv417": 10, "training407": 10, "regional491": 5, "skilled189": 5 },
+      "3-5": { "tss482": 15, "skilled189": 10, "regional491": 10 },
+      "5-8": { "tss482": 15, "skilled189": 15, "regional491": 10 },
+      "8+": { "tss482": 15, "skilled189": 15, "regional491": 10 }
+    },
+    "english": {
+      "none": { "student500": 10, "whv417": 10, "training407": 5 },
+      "5.0-5.5": { "tss482": 10, "student500": 10, "whv417": 10, "training407": 10 },
+      "6.0-6.5": { "tss482": 15, "regional491": 10, "skilled189": 5, "student500": 10, "whv417": 10 },
+      "7.0+": { "skilled189": 20, "tss482": 15, "regional491": 15, "student500": 10, "whv417": 10 },
+      "not-taken": { "whv417": 10, "student500": 5, "training407": 5, "tss482": 5 }
+    },
+    "currentVisa": {
+      "offshore": { "whv417": 5, "student500": 5, "tss482": 5, "skilled189": 5, "regional491": 5 },
+      "whv": { "tss482": 15, "regional491": 10, "student500": 10, "whv417": -30 },
+      "student": { "tss482": 10, "skilled189": 10, "regional491": 10, "student500": -20 },
+      "other-temp": { "tss482": 10, "skilled189": 5, "regional491": 5 }
+    }
+  }
+}
